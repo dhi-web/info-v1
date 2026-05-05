@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Announcement</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+    :root {
+      --ink:    #1a1a2e;
+      --cream:  #fdf6ec;
+      --gold:   #c9954a;
+      --rust:   #b84c2e;
+      --muted:  #6b6660;
+      --card:   #ffffff;
+    }
+ 
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      min-height: 100vh;
+    }
+ 
+    /* ── CURVY HEADER ── */
+    header {
+      position: relative;
+      background: linear-gradient(135deg, var(--ink) 0%, #2e2050 60%, #1a1a2e 100%);
+      padding: 3.5rem 2rem 6rem;
+      text-align: center;
+      overflow: hidden;
+    }
+ 
+    header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 80% at 20% 50%, rgba(201,149,74,.18) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 60% at 80% 30%, rgba(184,76,46,.15) 0%, transparent 70%);
+    }
+ 
+    /* decorative ring */
+    header::after {
+      content: '';
+      position: absolute;
+      width: 420px; height: 420px;
+      border: 1px solid rgba(201,149,74,.2);
+      border-radius: 50%;
+      top: -160px; right: -80px;
+    }
+ 
+    /* SVG wave curve at bottom */
+    .header-wave {
+      position: absolute;
+      bottom: -1px; left: 0; width: 100%;
+      line-height: 0;
+    }
+    .header-wave svg { display: block; width: 100%; height: 80px; }
+ 
+    .header-label {
+      position: relative;
+      display: inline-block;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .72rem;
+      font-weight: 500;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+ 
+    header h1 {
+      position: relative;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.15;
+      max-width: 680px;
+      margin: 0 auto .9rem;
+    }
+ 
+    header p.sub {
+      position: relative;
+      color: rgba(255,255,255,.65);
+      font-size: 1rem;
+      font-weight: 300;
+      max-width: 480px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+ 
+    /* ── MAIN CONTENT ── */
+    main {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 5rem;
+    }
+ 
+    /* image card */
+    .image-card {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(26,26,46,.15);
+      margin-bottom: 2.8rem;
+      background: #d6cfc5;
+      aspect-ratio: 16/7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+ 
+    .image-card img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .5s ease;
+    }
+    .image-card:hover img { transform: scale(1.03); }
+ 
+    /* placeholder shown when no real image is provided */
+    .image-placeholder {
+      width: 100%; height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: .75rem;
+      color: var(--muted);
+      font-size: .85rem;
+      letter-spacing: .05em;
+    }
+    .image-placeholder svg { opacity: .45; }
+ 
+    .image-caption {
+      text-align: center;
+      font-size: .8rem;
+      color: var(--muted);
+      margin-top: -.8rem;
+      margin-bottom: 2.8rem;
+      letter-spacing: .04em;
+    }
+ 
+    /* body text */
+    .body-text h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: .9rem;
+    }
+ 
+    .body-text p {
+      font-size: 1rem;
+      line-height: 1.85;
+      color: #3d3a36;
+      margin-bottom: 1.1rem;
+    }
+ 
+    /* divider */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 2.4rem 0;
+    }
+    .divider span { flex: 1; height: 1px; background: #e2d8cc; }
+    .divider i { color: var(--gold); font-size: .8rem; letter-spacing: .15em; font-style: normal; }
+ 
+    /* CTA link */
+    .cta-wrap {
+      text-align: center;
+      margin-top: 2.5rem;
+    }
+ 
+    .cta-link {
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      padding: .9rem 2.2rem;
+      background: var(--ink);
+      color: #fff;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+      font-size: .95rem;
+      letter-spacing: .04em;
+      text-decoration: none;
+      border-radius: 50px;
+      box-shadow: 0 8px 28px rgba(26,26,46,.22);
+      transition: background .25s, transform .2s, box-shadow .25s;
+    }
+    .cta-link:hover {
+      background: var(--rust);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px rgba(184,76,46,.3);
+    }
+    .cta-link svg { transition: transform .2s; }
+    .cta-link:hover svg { transform: translateX(3px); }
+ 
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 1.8rem 1rem 2.5rem;
+      font-size: .78rem;
+      color: var(--muted);
+      border-top: 1px solid #e2d8cc;
+      letter-spacing: .04em;
+    }
+  </style>
+</head>
+<body>
+ 
+  <!-- ══ HEADER ══ -->
+  <header>
+    <p class="header-label">📣 Official Announcement</p>
+    <h1>Portal Dhiya Raffie</h1>
+    <p class="sub">Working Files Kursus</p>
+ 
+    <div class="header-wave">
+      <svg viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,40 C240,80 480,0 720,40 C960,80 1200,0 1440,40 L1440,80 L0,80 Z" fill="#fdf6ec"/>
+      </svg>
+    </div>
+  </header>
+ 
+  <!-- ══ MAIN ══ -->
+  <main>
+ 
+    <!-- Website link button -->
+    <div class="cta-wrap">
+      <a href="https://dhiyaraffie.my" target="_blank" rel="noopener" class="cta-link">
+        Klik Disini
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12"/>
+          <polyline points="12 5 19 12 12 19"/>
+        </svg>
+      </a>
+    </div>
+ 
+  </main>
+ 
+  <footer>
+    &copy; 2026 Dhiya Raffie &nbsp;·&nbsp; All rights reserved
+  </footer>
+ 
+</body>
+</html>
